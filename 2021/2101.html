@@ -307,7 +307,7 @@ namespace handle {
             return ret;
         }
     } // namespace router
-}</code></pre><p>生成的 <a href=#%E7%94%9F%E6%88%90%E7%9A%84%E7%A9%BA%E4%BB%BB%E5%8A%A1%E4%BB%A3%E7%A0%81><strong>空任务代码</strong></a> 和下面的小节里的一样的，就不做重复展示了。</p><h3 id=httpwebsocket接入>HTTP/Websocket接入</h3><p>我们一些特殊的服务提供的是HTTP+Json接口，还有一部分提供的是Websocket+Json的接口。这两类接口在我们系统里的服务声明时类似的。</p><pre><code class=language-protobuf>// GM 工具服务
+}</code></pre><p>生成的 <a href=/2021/2101.html#%e7%94%9f%e6%88%90%e7%9a%84%e7%a9%ba%e4%bb%bb%e5%8a%a1%e4%bb%a3%e7%a0%81><strong>空任务代码</strong></a> 和下面的小节里的一样的，就不做重复展示了。</p><h3 id=httpwebsocket接入>HTTP/Websocket接入</h3><p>我们一些特殊的服务提供的是HTTP+Json接口，还有一部分提供的是Websocket+Json的接口。这两类接口在我们系统里的服务声明时类似的。</p><pre><code class=language-protobuf>// GM 工具服务
 service CustomGmService {
     option (atframework.http.http_service) = {
         protocol_name : &#34;gm-ws&#34;               // 对应Websocket协议的服务名
