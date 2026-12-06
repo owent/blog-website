@@ -532,7 +532,7 @@ e_{s+u}^{\top}
 &=\beta_{s+u}v_{s+u}^{\top}
 -\beta_{s+u}(\gamma_{s+u}\odot k_{s+u})^{\top}S_s-\sum_{v=1}^{u-1}\beta_{s+u}\left[(\gamma_{s+u}\odot k_{s+u})^{\top}(k_{s+v}\oslash\gamma_{s+v})\right]e_{s+v}^{\top}.
 \end{aligned}
-$$<p>这样就消除了中间状态，只剩下起始块s和最终的s+u的关系。</p><blockquote><p><strong>对应 WY 表示的辅助递推（原文式 4–5）。</strong> 原文分别递推 $w_r,u_r$；本文改为递推合并后的 $e_{s+u}$。</p><p>将原文块内位置 $r$ 对应到文档的 $s+u$，有 $e_{s+u}^{\top}=u_{s+u}^{\top}-w_{s+u}^{\top}S_s$ ，或者写成列向量形式 $e_{s+u}=u_{s+u}-S_s^{\top}w_{s+u}$ 。</p><p>原文的递推流程要参考前面 <a href=/2026/2612.html#GDN-%e5%b8%a6%e9%97%a8%e6%8e%a7%e7%9a%84-DeltaNet>GDN: 带门控的 DeltaNet</a> 中的 <a href=/2026/2612.html#Householder-%e4%b9%98%e7%a7%af%e7%9a%84-WY-%e8%a1%a8%e7%a4%ba>Householder 乘积的 WY 表示</a> 。$P_i = I-\beta_ik_ik_i^{\top},\qquad \Phi_r := P_1P_2\cdots P_r$ 时， $\Phi_r$ 可以表达为 $\Phi_r = I-\sum_{i=1}^{r}w_ik_i^{\top},\qquad w_1=\beta_1k_1,\qquad w_r=\beta_r\Big(k_r-\sum_{i=1}^{r-1}(k_i^{\top}k_r)\,w_i\Big)$ 。 在 <a href=https://arxiv.org/pdf/2510.26692>KDA的论文</a> 里，$w_r$ 还多带上了 $\operatorname{Diag}(\gamma_{s+u})$ 。</p><p>这个关系可以直接比较两种状态展开得到。推导如下:</p><p>为简化下标，把块内位置 $s+u$记为 $r$，并定义</p><div class=math-block>$$
+$$<p>这样就消除了中间状态，只剩下起始块s和最终的s+u的关系。</p><blockquote><p><strong>对应 WY 表示的辅助递推（原文式 4–5）。</strong> 原文分别递推 $w_r,u_r$；本文改为递推合并后的 $e_{s+u}$。</p><p>将原文块内位置 $r$ 对应到文档的 $s+u$，有 $e_{s+u}^{\top}=u_{s+u}^{\top}-w_{s+u}^{\top}S_s$ ，或者写成列向量形式 $e_{s+u}=u_{s+u}-S_s^{\top}w_{s+u}$ 。</p><p>原文的递推流程要参考前面 <a href=/2026/2612.html#GDN-%E5%B8%A6%E9%97%A8%E6%8E%A7%E7%9A%84-DeltaNet>GDN: 带门控的 DeltaNet</a> 中的 <a href=/2026/2612.html#Householder-%E4%B9%98%E7%A7%AF%E7%9A%84-WY-%E8%A1%A8%E7%A4%BA>Householder 乘积的 WY 表示</a> 。$P_i = I-\beta_ik_ik_i^{\top},\qquad \Phi_r := P_1P_2\cdots P_r$ 时， $\Phi_r$ 可以表达为 $\Phi_r = I-\sum_{i=1}^{r}w_ik_i^{\top},\qquad w_1=\beta_1k_1,\qquad w_r=\beta_r\Big(k_r-\sum_{i=1}^{r-1}(k_i^{\top}k_r)\,w_i\Big)$ 。 在 <a href=https://arxiv.org/pdf/2510.26692>KDA的论文</a> 里，$w_r$ 还多带上了 $\operatorname{Diag}(\gamma_{s+u})$ 。</p><p>这个关系可以直接比较两种状态展开得到。推导如下:</p><p>为简化下标，把块内位置 $s+u$记为 $r$，并定义</p><div class=math-block>$$
 g_r=\gamma_r\odot k_r,\qquad c_{ri}=g_r^{\top}(k_i\oslash\gamma_i),\qquad h_{ri}=\beta_rc_{ri}.
 $$</div><p>文档中的残差递推于是写成</p><div class=math-block>$$
 e_r^{\top} =\beta_rv_r^{\top}-\beta_rg_r^{\top}S_s -\sum_{i&lt;r}h_{ri}e_i^{\top}.
@@ -627,7 +627,7 @@ V-(\Gamma_{\mathrm{pre}}\odot K)S_s
 &=U_\gamma-W_\gamma S_s.
 \end{aligned}
 $$<p>这就得到了目标公式中的“伪值”项：它正是整块实际写入的残差。两个辅助矩阵只依赖本块输入；传入状态到达后，就能求出残差矩阵。
-逆矩阵写法用于表达代数关系，实现时可以直接三角求解。(前文 <a href=/2026/2612.html#GDN-%e5%b8%a6%e9%97%a8%e6%8e%a7%e7%9a%84-DeltaNet>GDN: 带门控的 DeltaNet</a> 中的 <a href=/2026/2612.html#UT-transform%ef%bc%9a%e5%86%99%e6%88%90%e4%b8%89%e8%a7%92%e6%b1%82%e8%a7%a3>UT transform：写成三角求解</a> 章节有证明过程。)</p><blockquote><p><strong>将 UT 结果代回 WY 状态展开，对应原文式 (8)。</strong> 这里不再引入新的变换，而是使用 $E=U_\gamma-W_\gamma S_s$ 得到块末状态。</p></blockquote><p>我们单独定义矩阵</p>$$
+逆矩阵写法用于表达代数关系，实现时可以直接三角求解。(前文 <a href=/2026/2612.html#GDN-%E5%B8%A6%E9%97%A8%E6%8E%A7%E7%9A%84-DeltaNet>GDN: 带门控的 DeltaNet</a> 中的 <a href=/2026/2612.html#UT-transform%EF%BC%9A%E5%86%99%E6%88%90%E4%B8%89%E8%A7%92%E6%B1%82%E8%A7%A3>UT transform：写成三角求解</a> 章节有证明过程。)</p><blockquote><p><strong>将 UT 结果代回 WY 状态展开，对应原文式 (8)。</strong> 这里不再引入新的变换，而是使用 $E=U_\gamma-W_\gamma S_s$ 得到块末状态。</p></blockquote><p>我们单独定义矩阵</p>$$
 \begin{aligned}
 (\Gamma_{\mathrm{end}})_{u,:}
 &:=\left(
@@ -681,7 +681,7 @@ o_{s+C}^{\top}
 &=(\Gamma_{\mathrm{pre}}\odot Q)S_s+A_\gamma E
 \in\mathbb R^{C\times d_v}.
 \end{aligned}
-$$<p>与 <a href=/2026/2612.html#GDN-%e5%b8%a6%e9%97%a8%e6%8e%a7%e7%9a%84-DeltaNet>GDN: 带门控的 DeltaNet</a> 中的 $\Gamma$ 一样，这里保留对角线，是因为单步读出使用的是完成当前写入后的状态，所以当前位置也要读到自己的残差。</p><p>进一步展开到单个输出分量，可以直接看到两层求和：</p>$$
+$$<p>与 <a href=/2026/2612.html#GDN-%E5%B8%A6%E9%97%A8%E6%8E%A7%E7%9A%84-DeltaNet>GDN: 带门控的 DeltaNet</a> 中的 $\Gamma$ 一样，这里保留对角线，是因为单步读出使用的是完成当前写入后的状态，所以当前位置也要读到自己的残差。</p><p>进一步展开到单个输出分量，可以直接看到两层求和：</p>$$
 \begin{aligned}
 o_{s+u,j}
 &=\sum_{a=1}^{d_k}
